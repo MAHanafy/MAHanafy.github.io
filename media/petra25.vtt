@@ -1,0 +1,437 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.419
+Hello everyone and welcome to our PETRA
+2025 presentation. This is our work titled
+
+00:00:05.439 --> 00:00:07.740
+"A robust brain computer interface"
+
+00:00:07.760 --> 00:00:12.450
+for decoding hand and foot motor imagery
+using EEG signals.
+
+00:00:12.470 --> 00:00:16.041
+We are from the Louisville Automation and
+Robotics Research Institute at the
+
+00:00:16.061 --> 00:00:19.868
+University of Louisville. Before we get
+into the technical details let me quickly
+
+00:00:19.888 --> 00:00:20.340
+break down
+
+00:00:20.360 --> 00:00:24.374
+what this work is about and why it
+matters. So the problem we're tackling
+
+00:00:24.394 --> 00:00:26.860
+here is pretty central to assistive
+robotics.
+
+00:00:26.880 --> 00:00:30.964
+People with motor impairments often rely
+on external support devices, but
+
+00:00:30.984 --> 00:00:32.370
+controlling those devices
+
+00:00:32.390 --> 00:00:35.600
+especially in a smooth real-time way is
+not easy.
+
+00:00:35.620 --> 00:00:41.124
+Brain computer interfaces or BCIs give us
+a direct connection channel between the
+
+00:00:41.144 --> 00:00:42.420
+brain and machines.
+
+00:00:42.440 --> 00:00:47.575
+But EEG signals, which we use to read
+brain activity, are noisy and constantly
+
+00:00:47.595 --> 00:00:48.170
+changing.
+
+00:00:48.190 --> 00:00:52.834
+They are hard to work with, especially
+when you want to decode them accurately
+
+00:00:52.854 --> 00:00:53.850
+and in real time.
+
+00:00:53.870 --> 00:00:58.483
+In this work, our goal is simple. We want
+to build a system that can accurately
+
+00:00:58.503 --> 00:01:01.240
+decode motor imagery of both the hand and
+foot.
+
+00:01:01.260 --> 00:01:05.466
+using EEG signals and do it with very
+little training data in real-time
+
+00:01:05.486 --> 00:01:06.180
+performance.
+
+00:01:06.200 --> 00:01:10.746
+In this work, we made several key
+contributions. Firstly, we developed a
+
+00:01:10.766 --> 00:01:13.790
+robust MI-BCI system that achieves high
+accuracy
+
+00:01:13.810 --> 00:01:17.906
+with minimal training. With just four
+minutes of EEG data, we reached
+
+00:01:17.926 --> 00:01:20.710
+classification accuracies of up to 100
+percent.
+
+00:01:20.730 --> 00:01:24.612
+We evaluated 10 machine learning
+classifiers and optimized our pipeline
+
+00:01:24.632 --> 00:01:27.030
+using powerful signal processing
+techniques.
+
+00:01:27.050 --> 00:01:32.384
+Our framework is practical, lightweight,
+and ready for real-time applications like
+
+00:01:32.404 --> 00:01:33.820
+assistive robotics and
+
+00:01:33.840 --> 00:01:40.022
+prosthetics. Many state-of-the-art BCI
+systems rely on deep learning such as
+
+00:01:40.042 --> 00:01:40.430
+CNNs,
+
+00:01:40.450 --> 00:01:45.624
+RNNs and transformers, which require large
+datasets, powerful hardware and long
+
+00:01:45.644 --> 00:01:46.610
+training times.
+
+00:01:46.630 --> 00:01:52.343
+These are often impractical for real-time
+or user adaptive use. In contrast,
+
+00:01:52.363 --> 00:01:54.380
+classical methods like SVM,
+
+00:01:54.400 --> 00:02:00.811
+LDA, naive Bayes combined with CSP and ICA
+offer fast, accurate results with smaller
+
+00:02:00.831 --> 00:02:01.500
+datasets.
+
+00:02:01.520 --> 00:02:06.180
+Our previous studies focused mostly on
+binary hand imagery.
+
+00:02:06.200 --> 00:02:10.560
+Few explore four-class hand and foot
+imagery due to signal complexity.
+
+00:02:10.580 --> 00:02:14.941
+Our work expands the space by supporting
+four-class classification with short
+
+00:02:14.961 --> 00:02:17.160
+training duration, real-time potential,
+
+00:02:17.180 --> 00:02:23.654
+without relying on deep learning. Our
+system begins with EEG signal acquisition
+
+00:02:23.674 --> 00:02:28.010
+using a 16 channel OpenBCI headset sampled
+at 125 Hz.
+
+00:02:28.030 --> 00:02:33.297
+We apply bandpass filtering between 4 and
+30 Hz, then use independent component
+
+00:02:33.317 --> 00:02:34.970
+analysis to remove noise.
+
+00:02:34.990 --> 00:02:39.442
+For feature extraction, we employ common
+spatial patterns to highlight
+
+00:02:39.462 --> 00:02:41.550
+discriminative signal components.
+
+00:02:41.570 --> 00:02:47.508
+Finally, we classify motor imagery using a
+variety of machine learning algorithms
+
+00:02:47.528 --> 00:02:48.170
+like SVM,
+
+00:02:48.190 --> 00:02:53.166
+GNB, decision tree, random forest, KNN,
+multilayer perceptron and other
+
+00:02:53.186 --> 00:02:55.840
+classifiers with hyperparameter tuning
+
+00:02:55.860 --> 00:03:01.800
+via grid search. This diagram illustrates
+the complete BCI system pipeline.
+
+00:03:01.820 --> 00:03:06.299
+The process starts with setting up the
+OpenBCI device and verifying electrode
+
+00:03:06.319 --> 00:03:08.870
+impedance to ensure clear and clean
+signals.
+
+00:03:08.890 --> 00:03:13.807
+A visual cue guides the subject through
+motor imagery tasks and EEG signals are
+
+00:03:13.827 --> 00:03:15.870
+recorded during this interaction.
+
+00:03:15.890 --> 00:03:21.506
+Signals are filtered using an FIR filter,
+segmented, and frequency bands relevant to
+
+00:03:21.526 --> 00:03:22.580
+MI are selected.
+
+00:03:22.600 --> 00:03:27.452
+Feature extraction is performed using CSP
+and ICA to isolate motor relevant
+
+00:03:27.472 --> 00:03:30.180
+patterns. Finally, machine learning models
+
+00:03:30.200 --> 00:03:35.510
+classify the signals into hand or foot
+imagery for real-time control.
+
+00:03:35.530 --> 00:03:40.550
+Our experiments involved six participants,
+each completing three sessions.
+
+00:03:40.570 --> 00:03:45.787
+The motor imagery tasks included left and
+right hand clenching as well as left and
+
+00:03:45.807 --> 00:03:47.000
+right foot flexion.
+
+00:03:47.020 --> 00:03:51.927
+Each subject completed 40 randomized
+trials per session with 2 seconds for
+
+00:03:51.947 --> 00:03:54.390
+planning and 2 seconds for execution.
+
+00:03:54.410 --> 00:03:58.975
+To ensure data quality, we conduct the
+experiments in a controlled low-
+
+00:03:58.995 --> 00:04:00.590
+interference environment.
+
+00:04:00.610 --> 00:04:06.299
+Among the classifiers tested, support
+vector machine performed the best for hand
+
+00:04:06.319 --> 00:04:06.870
+imagery.
+
+00:04:06.890 --> 00:04:11.140
+while Gaussian naive Bayes excelled in
+classifying foot tasks.
+
+00:04:11.160 --> 00:04:15.900
+Notably, we achieved classification
+accuracies of up to 100% using only 4
+
+00:04:15.920 --> 00:04:17.530
+minutes of training data.
+
+00:04:17.550 --> 00:04:22.229
+Importantly, our method maintains
+performance across different sessions and
+
+00:04:22.249 --> 00:04:24.610
+subjects, highlighting its robustness.
+
+00:04:24.630 --> 00:04:29.308
+In this slide, we compare the accuracy and
+F1 scores of different classifiers for
+
+00:04:29.328 --> 00:04:31.860
+hand motor imagery tasks across subjects
+and
+
+00:04:31.880 --> 00:04:36.090
+sessions. Support vector machine
+consistently outperformed other models
+
+00:04:36.110 --> 00:04:38.890
+often reaching or approaching perfect
+accuracy.
+
+00:04:38.910 --> 00:04:43.197
+that shows that SVMs are especially
+effective in handling nonlinear data
+
+00:04:43.217 --> 00:04:45.350
+thanks to the use of the RBF kernel.
+
+00:04:45.370 --> 00:04:50.036
+Here we compare the classifiers for foot
+motor imagery. Interestingly the Gaussian
+
+00:04:50.056 --> 00:04:51.350
+naive Bayes classifiers
+
+00:04:51.370 --> 00:04:56.247
+achieve the highest results in several
+sessions. This suggests the EEG patterns
+
+00:04:56.267 --> 00:04:58.850
+for foot tasks fit the assumptions of GNB,
+
+00:04:58.870 --> 00:05:03.489
+making an excellent choice for low
+complexity real-time systems. Precision
+
+00:05:03.509 --> 00:05:06.560
+reflects how many predicted actions were
+correct.
+
+00:05:06.580 --> 00:05:09.930
+while Recall shows how many true actions
+were captured.
+
+00:05:09.950 --> 00:05:15.060
+SVM again showed excellent balance between
+precision and recall, reinforcing its
+
+00:05:15.080 --> 00:05:16.920
+strength in hand-MI decoding.
+
+00:05:16.940 --> 00:05:22.720
+Lastly, we evaluate the precision and
+recall for foot MI tasks. GNB once more
+
+00:05:22.740 --> 00:05:23.850
+stands out with
+
+00:05:23.870 --> 00:05:28.422
+consistent high scores across sessions.
+This reliability supports its use in
+
+00:05:28.442 --> 00:05:31.370
+practical BCI setups for foot movement
+detection.
+
+00:05:31.390 --> 00:05:37.732
+We focused on electrodes placed over the
+motor cortex, specifically C3 and C4. We
+
+00:05:37.752 --> 00:05:38.360
+observed
+
+00:05:38.380 --> 00:05:42.929
+clear event-related desynchronization
+patterns in the alpha band during motor
+
+00:05:42.949 --> 00:05:43.760
+imagery tasks.
+
+00:05:43.780 --> 00:05:48.911
+This confirms the physiological relevance
+of the signals we captured. ICA further
+
+00:05:48.931 --> 00:05:51.010
+revealed strong spatial patterns,
+
+00:05:51.030 --> 00:05:56.396
+enabling more accurate decoding of hand
+and foot movements. This slide shows ICA
+
+00:05:56.416 --> 00:05:58.820
+component plots for a single subject
+
+00:05:58.840 --> 00:06:03.790
+performing all four motor imagery tasks.
+As you can see, the brain activity differs
+
+00:06:03.810 --> 00:06:08.640
+clearly between left and right limbs, as
+well as between hand and foot movements.
+
+00:06:08.660 --> 00:06:12.822
+These visualizations validate the
+effectiveness of ICA in separating
+
+00:06:12.842 --> 00:06:15.590
+relevant motor-related components from
+noise.
+
+00:06:15.610 --> 00:06:20.937
+In conclusion, we demonstrated a high
+performance real-time capable MI-BCI
+
+00:06:20.957 --> 00:06:21.370
+system
+
+00:06:21.390 --> 00:06:25.285
+using conventional EEG and machine
+learning techniques. We achieved high
+
+00:06:25.305 --> 00:06:26.970
+accuracy with minimal training,
+
+00:06:26.990 --> 00:06:30.800
+making the approach practical and
+accessible for assistive technologies.
+
+00:06:30.820 --> 00:06:36.215
+Looking ahead, we aim to expand this
+framework to include more complex, multi-
+
+00:06:36.235 --> 00:06:38.020
+class motor imagery tasks.
+
+00:06:38.040 --> 00:06:43.038
+We are also exploring adaptive filtering,
+deep learning based feature extraction,
+
+00:06:43.058 --> 00:06:44.710
+and online user calibration
+
+00:06:44.730 --> 00:06:48.860
+to further enhance usability. Thank you
+for your attention.
+
+00:06:48.880 --> 00:06:53.234
+If you'd like to collaborate or learn
+more, please feel free to reach out at
+
+00:06:53.254 --> 00:06:54.960
+mohamed.hanafy@louisville.edu.
+
+00:06:54.980 --> 00:07:00.570
+Let's continue building inclusive and
+accessible robotic systems together.

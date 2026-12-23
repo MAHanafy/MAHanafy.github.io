@@ -382,7 +382,7 @@ mark.hit.cur { background: #ffb020; box-shadow: 0 0 0 2px #ffb020; }
 .roles .affil.uni { margin: 4px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--text); }
 
 /* ---------- Posters ---------- */
-.posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 18px; }
 .poster-card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
 .p-img { display: block; background: #fff; border-bottom: 1px solid var(--line); }
 .p-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 8px; transition: transform .25s; }
@@ -442,9 +442,9 @@ html { scroll-padding-top: 128px; }
 
 /* ---------- Featured work ---------- */
 .feat { display: grid; gap: 16px; }
-.fcard { display: grid; grid-template-columns: 250px minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.f-img { background: #fff; display: grid; place-items: center; padding: 10px; }
-.f-img img { width: 100%; height: auto; max-height: 190px; object-fit: contain; }
+.fcard { display: grid; grid-template-columns: 310px minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.f-img { display: block; align-self: start; padding: 18px 0 18px 18px; }
+.f-img img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 9px; }
 .f-body { padding: 16px 20px 18px; }
 .f-body p { margin: 0 0 8px; }
 .f-res strong { color: var(--accent); font-size: 1.12em; }
@@ -480,7 +480,7 @@ html { scroll-padding-top: 128px; }
   .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .second-mail { display: none; }
   .fcard { grid-template-columns: 1fr; }
-  .f-img img { max-height: 210px; }
+  .f-img { padding: 14px 14px 0; }
 }
 @media (max-width: 600px) {
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,0 +1,176 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.838
+Hi, I'm Saykhun. I'm from the Louisville
+Automation and Robotics Research Institute
+
+00:00:04.858 --> 00:00:06.770
+and I've worked alongside Mohamed
+
+00:00:06.790 --> 00:00:10.881
+Hanafy and a few other people. So if
+someone cannot speak or use their hands,
+
+00:00:10.901 --> 00:00:13.230
+can they still tell a robot which way to
+go?
+
+00:00:13.250 --> 00:00:16.650
+We answer that with a cue read directly
+from the brain.
+
+00:00:16.670 --> 00:00:22.497
+We use EEG motor imagery, covert and hands
+free, but noisy. So we never let it steer
+
+00:00:22.517 --> 00:00:27.230
+with continuous control. Every
+misclassified window moves the robot.
+
+00:00:27.250 --> 00:00:33.181
+In our design, the robot drives itself and
+the user makes one choice per junction:
+
+00:00:33.201 --> 00:00:39.205
+four decisions per lap, not thousands of
+decoder outputs. Three steps, shown in the
+
+00:00:39.225 --> 00:00:39.640
+clips.
+
+00:00:39.660 --> 00:00:44.690
+We set up a 15-channel OpenBCI cap, check
+every electrode's impedance, then
+
+00:00:44.710 --> 00:00:48.877
+record labeled left and right motor
+imagery trials. Four of those sessions are
+
+00:00:48.897 --> 00:00:51.990
+used to train a personalized decoder for
+each participant,
+
+00:00:52.010 --> 00:00:56.513
+and that decoder is frozen before
+navigation begins. Now how does that
+
+00:00:56.533 --> 00:00:57.870
+decoder become a cue?
+
+00:00:57.890 --> 00:01:02.800
+Every 200 milliseconds the decoder scores
+the last 2 seconds of EEG.
+
+00:01:02.820 --> 00:01:06.893
+For each session, an unlabeled block
+aligns the features to that day's signal
+
+00:01:06.913 --> 00:01:08.860
+and recalibrates the classifier once.
+
+00:01:08.880 --> 00:01:13.297
+The output then passes a confidence gate.
+A strong score becomes left or right.
+
+00:01:13.317 --> 00:01:16.780
+Anything weaker becomes stop, which simply
+means not sure yet.
+
+00:01:16.800 --> 00:01:19.920
+So when is that cue actually allowed to
+move the robot?
+
+00:01:19.940 --> 00:01:24.569
+The robot has three states. In auto, it
+drives forward and ignores the EEG
+
+00:01:24.589 --> 00:01:25.260
+completely.
+
+00:01:25.280 --> 00:01:30.545
+When Lidar detects a junction, it stops
+and enters wait. Now the cue matters. Stop
+
+00:01:30.565 --> 00:01:31.770
+means keep waiting.
+
+00:01:31.790 --> 00:01:36.176
+and the direction only counts when several
+consecutive windows agree, which is what
+
+00:01:36.196 --> 00:01:39.680
+the bars on the right show. Then it turns
+90 degrees and goes back
+
+00:01:39.700 --> 00:01:44.215
+to auto. If the turn was wrong, the robot
+is still at the junction so it costs one
+
+00:01:44.235 --> 00:01:46.150
+more command, not a drifting route.
+
+00:01:46.170 --> 00:01:51.588
+Let's see it run. What you are seeing is a
+test run of the system in the simulated
+
+00:01:51.608 --> 00:01:51.920
+maze.
+
+00:01:51.940 --> 00:01:55.804
+The route on the right is a fixed four
+corner pattern. In the actual study, each
+
+00:01:55.824 --> 00:01:58.620
+of the three participants drove a
+randomized 40 turn maze.
+
+00:01:58.640 --> 00:02:03.294
+So in this video you can see that the
+robot is driving on its own autonomously
+
+00:02:03.314 --> 00:02:06.050
+and reaches a junction and waits for the
+user.
+
+00:02:06.070 --> 00:02:10.807
+to select an input and it will turn 90
+degrees and go into another junction and
+
+00:02:10.827 --> 00:02:11.530
+repeat that.
+
+00:02:11.550 --> 00:02:14.650
+until the end.
+
+00:02:14.670 --> 00:02:21.712
+The first command was correct 98.3% of the
+time and the accepted command produced a
+
+00:02:21.732 --> 00:02:24.180
+right turn 96.8% of the time.
+
+00:02:24.200 --> 00:02:29.085
+All laps were completed with a median
+decision wait of 0.20 seconds during a
+
+00:02:29.105 --> 00:02:31.860
+40-corner live simulation for each
+subject.
+
+00:02:31.880 --> 00:02:37.102
+To wrap up the cue acts only in context,
+the decoder is personalized, and the robot
+
+00:02:37.122 --> 00:02:39.250
+and user play complementary roles.
+
+00:02:39.270 --> 00:02:44.339
+and an imperfect decoder still completed
+every task. Next is testing on a physical
+
+00:02:44.359 --> 00:02:45.890
+robot with more subjects.
+
+00:02:45.910 --> 00:02:49.990
+For any questions or collaboration. My
+email is on the slide. Thank you.
